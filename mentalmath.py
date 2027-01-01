@@ -4,6 +4,13 @@
 from fractions import Fraction
 import random
 
+# On Unix, importing readline enables cursor movement and in-line editing for
+# input(). Windows' console input provides the same editing keys natively.
+try:
+    import readline  # noqa: F401
+except ImportError:
+    pass
+
 
 QUIT_WORDS = {"quit", "exit"}
 
